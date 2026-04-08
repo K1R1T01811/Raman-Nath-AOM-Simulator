@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raman-Nath AOM Simulator | Acousto-Optic Modulator</title>
+  <meta name="description" content="Interactive Raman-Nath Acousto-Optic Modulator simulator with real-time physics computation. Explore diffraction regimes, intensity distributions, and grating parameters." />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <!-- ===== Top Bar ===== -->
+  <header class="topbar" id="topbar">
+    <div class="topbar__logo">
+      <svg viewBox="0 0 24 24"><polygon points="12,2 22,20 2,20"/></svg>
+    </div>
+    <span class="topbar__title">Raman-Nath AOM Simulator</span>
+    <span class="topbar__subtitle">Fiber Optics &amp; Optoelectronics</span>
+    <span class="topbar__spacer"></span>
+    <span class="topbar__badge" id="statusBadge">Backend Connected</span>
+  </header>
+
+  <!-- ===== App Shell (2‑Column) ===== -->
+  <div class="app-shell">
+
+    <!-- ===== Left Sidebar (25 %) — Controls ===== -->
+    <aside class="sidebar-left" id="sidebarLeft">
+      <div class="sidebar__header">Simulation Parameters</div>
+
+      <!-- Frequency -->
+      <div class="param-group" id="paramFreq">
+        <div class="param-group__label">
+          <span class="param-group__name">Acoustic Frequency</span>
+          <span class="param-group__unit">MHz</span>
+        </div>
+        <div class="param-group__controls">
+          <input type="range" id="freqSlider" class="precision-slider" min="1" max="100" value="40" step="1" />
+          <input type="number" id="freqInput" class="precision-input" min="1" max="100" value="40" step="1" />
+        </div>
+      </div>
+
+      <!-- Amplitude -->
+      <div class="param-group" id="paramAmp">
+        <div class="param-group__label">
+          <span class="param-group__name">Acoustic Amplitude</span>
+          <span class="param-group__unit">a.u.</span>
+        </div>
+        <div class="param-group__controls">
+          <input type="range" id="ampSlider" class="precision-slider" min="0.1" max="1.0" value="0.5" step="0.01" />
+          <input type="number" id="ampInput" class="precision-input" min="0.1" max="1.0" value="0.5" step="0.01" />
+        </div>
+      </div>
+
+      <!-- Wavelength -->
+      <div class="param-group" id="paramLambda">
+        <div class="param-group__label">
+          <span class="param-group__name">Laser Wavelength</span>
+          <span class="param-group__unit">nm</span>
+        </div>
+        <div class="param-group__controls">
+          <input type="range" id="lambdaSlider" class="precision-slider" min="400" max="700" value="532" step="1" />
+          <input type="number" id="lambdaInput" class="precision-input" min="400" max="700" value="532" step="1" />
+        </div>
+      </div>
+
+      <!-- Regime Toggle -->
+      <div class="sidebar__section-title">Diffraction Regime</div>
+      <div class="segment-toggle" id="regimeToggle">
+        <div class="segment-toggle__slider" id="toggleSlider"></div>
+        <button class="segment-toggle__btn active" id="btnRamanNath" data-regime="raman-nath">Raman-Nath</button>
+        <button class="segment-toggle__btn" id="btnBragg" data-regime="bragg">Bragg</button>
+      </div>
+
+      <!-- Live Equations (relocated here, under controls) -->
+      <div class="sidebar__section-title">Live Equations</div>
+      <div class="equations-panel" id="eqPanel">
+        <!-- JS-rendered equation cards -->
+      </div>
+    </aside>
+
+    <!-- ===== Main Stage (75 %) ===== -->
+    <main class="main-stage" id="mainStage">
+
+      <!-- Top: Canvas (≈58 %) -->
+      <section class="canvas-section" id="canvasSection">
+        <div class="canvas-viewport" id="canvasViewport">
+          <canvas id="simCanvas"></canvas>
+        </div>
+      </section>
+
+      <!-- Middle: Telemetry Summary Bar -->
+      <section class="telemetry-bar" id="telemetryBar">
+        <div class="telem-card" id="statQ">
+          <span class="telem-card__label">Parameter Q</span>
+          <span class="telem-card__value" id="statQValue">—</span>
+          <span class="telem-card__badge telem-card__badge--valid" id="statQBadge">Loading…</span>
+        </div>
+        <div class="telem-card" id="statLambda">
+          <span class="telem-card__label">Grating Spacing Λ</span>
+          <span class="telem-card__value" id="statLambdaValue">—</span>
+        </div>
+        <div class="telem-card" id="statV">
+          <span class="telem-card__label">Modulation Index ν</span>
+          <span class="telem-card__value" id="statVValue">—</span>
+        </div>
+        <div class="telem-card" id="statRegime">
+          <span class="telem-card__label">Active Regime</span>
+          <span class="telem-card__value" id="statRegimeValue">Raman-Nath</span>
+        </div>
+        <div class="telem-card" id="statOrders">
+          <span class="telem-card__label">Computed Orders</span>
+          <span class="telem-card__value" id="statOrdersValue">7</span>
+        </div>
+      </section>
+
+      <!-- Bottom: Full-width Chart (≈38 %) -->
+      <section class="chart-section" id="chartSection">
+        <div class="chart-header">
+          <span class="chart-header__title">Diffraction Order Intensity Distribution</span>
+        </div>
+        <div class="chart-viewport" id="chartViewport">
+          <canvas id="intensityChart"></canvas>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="chart-handler.js"></script>
+  <script src="simulation.js"></script>
+</body>
+</html>
